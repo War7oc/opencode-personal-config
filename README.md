@@ -246,6 +246,17 @@ y rutas absolutas específicas de usuario (`/root/...`, `/home/<usuario>/...`).
 Si un secreto se filtró alguna vez: rotalo primero, luego quitarlo del working
 tree y del historial (`git filter-repo`) antes de seguir.
 
+## Registro automático de aprendizajes (Kodex)
+
+El sistema incluye un mecanismo para registrar descubrimientos y notas sin preocuparse del formato:
+
+- **Bandeja de entrada:** dejá notas rápidas en `~/.config/opencode/inbox/mi-nota.md` (cualquier texto, sin formato).
+- **Registro automático:** cada 10 minutos (auto-sync) o al ejecutar `./sync.sh sync`, `scripts/auto-learn.sh` las mueve a `opencode/learnings/` con fecha, categoría y frontmatter, y las sube al repositorio privado.
+- **Registro manual:** `./scripts/learn.sh "texto" --categoria X --etiqueta Y`.
+- **Agente:** `@registrador-aprendizajes` te guía en el uso de este sistema.
+
+⚠️ Nunca pongas secretos (API keys, passwords, tokens) en el inbox ni en learnings: el escáner de secretos bloqueará el commit.
+
 ## Agregar nuevas configuraciones en el futuro
 
 - **Agentes:** creá `~/.config/opencode/agents/mi-agente.md` (frontmatter `description`, `mode`, etc.).
@@ -287,6 +298,7 @@ scripts/setup-autosync.sh --enable
 - [`docs/INVENTARIO.md`](docs/INVENTARIO.md) — qué se encontró en la auditoría y qué se hizo con cada cosa.
 - [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) — evaluación de Git, automatización, hooks y Syncthing; manejo de conflictos.
 - [`docs/MANTENIMIENTO.md`](docs/MANTENIMIENTO.md) — operaciones habituales, recuperación y troubleshooting.
+- [`docs/IMPLEMENTACION.md`](docs/IMPLEMENTACION.md) — registro completo de todo lo implementado hasta ahora (sistema, scripts, auto-sync, agente Kodex, inbox/learnings).
 - [`tests/smoke-test.sh`](tests/smoke-test.sh) — prueba de humo reproducible en un `HOME` temporal aislado.
 
 ## Notas de plataforma
