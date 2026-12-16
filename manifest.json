@@ -75,6 +75,13 @@
       "kind": "dir",
       "required": false,
       "description": "Plugins locales de OpenCode (~/.config/opencode/plugins)."
+    },
+    {
+      "source": "opencode/learnings",
+      "target": "learnings",
+      "kind": "dir",
+      "required": false,
+      "description": "Notas y aprendizajes personales (registrados con scripts/learn.sh)."
     }
   ],
   "excluded": [
