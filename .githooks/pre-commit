@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Hook pre-commit: bloquea secretos, credenciales y rutas específicas de la máquina.
+set -euo pipefail
+
+REPO_DIR="$(git rev-parse --show-toplevel)"
+SCANNER="$REPO_DIR/scripts/secret_scan.py"
+
+if [ ! -f "$SCANNER" ]; then
+    echo "pre-commit: falta $SCANNER" >&2
+    exit 1
+fi
+
+if command -v python3 >/dev/null 2>&1; then
+    PY_CMD=(python3)
+elif command -v python >/dev/null 2>&1; then
+    PY_CMD=(python)
+elif command -v py >/dev/null 2>&1; then
+    PY_CMD=(py -3)
+else
+    echo "pre-commit: se requiere Python 3 para el escáner de secretos" >&2
+    exit 1
+fi
+
+exec "${PY_CMD[@]}" "$SCANNER" --repo "$REPO_DIR" --staged

@@ -1,0 +1,7 @@
+{
+  "_comment": "PLANTILLA. No versionar auth.json real. Preferir 'opencode auth login'. Copiar solo en la máquina local y reemplazar el placeholder.",
+  "openrouter": {
+    "type": "api",
+    "key": "REPLACE_WITH_LOCAL_API_KEY"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "name": "opencode-personal-config",
+  "description": "Configuración personal de OpenCode sincronizada mediante Git entre Linux, macOS y Windows.",
+  "repository": {
+    "defaultDir": "~/opencode-personal-config",
+    "branch": "main",
+    "remote": "origin"
+  },
+  "opencode": {
+    "minVersion": "2.0.0",
+    "auditedVersion": "2.5.1",
+    "globalConfigDir": "~/.config/opencode"
+  },
+  "mappings": [
+    {
+      "source": "opencode/opencode.jsonc",
+      "target": "opencode.jsonc",
+      "kind": "file",
+      "required": true,
+      "description": "Configuración global principal de OpenCode (JSONC)."
+    },
+    {
+      "source": "opencode/cli.json",
+      "target": "cli.json",
+      "kind": "file",
+      "required": true,
+      "description": "Preferencias de la interfaz CLI/TUI de OpenCode v2."
+    },
+    {
+      "source": "opencode/package.json",
+      "target": "package.json",
+      "kind": "file",
+      "required": true,
+      "description": "Dependencias de plugins/extensiones de OpenCode."
+    },
+    {
+      "source": "opencode/package-lock.json",
+      "target": "package-lock.json",
+      "kind": "file",
+      "required": true,
+      "description": "Lockfile reproducible de dependencias de plugins."
+    },
+    {
+      "source": "opencode/AGENTS.md",
+      "target": "AGENTS.md",
+      "kind": "file",
+      "required": false,
+      "description": "Instrucciones globales para todos los proyectos. Se adopta automáticamente si existe."
+    },
+    {
+      "source": "opencode/agents",
+      "target": "agents",
+      "kind": "dir",
+      "required": false,
+      "description": "Agentes personalizados en Markdown (~/.config/opencode/agents)."
+    },
+    {
+      "source": "opencode/skills",
+      "target": "skills",
+      "kind": "dir",
+      "required": false,
+      "description": "Skills personales (~/.config/opencode/skills/<id>/SKILL.md)."
+    },
+    {
+      "source": "opencode/commands",
+      "target": "commands",
+      "kind": "dir",
+      "required": false,
+      "description": "Comandos personalizados (~/.config/opencode/commands/<nombre>.md)."
+    },
+    {
+      "source": "opencode/plugins",
+      "target": "plugins",
+      "kind": "dir",
+      "required": false,
+      "description": "Plugins locales de OpenCode (~/.config/opencode/plugins)."
+    }
+  ],
+  "excluded": [
+    {
+      "path": "~/.local/share/opencode/auth.json",
+      "reason": "Credenciales de proveedores (API keys/OAuth). Se gestiona localmente con 'opencode auth login'."
+    },
+    {
+      "path": "~/.config/opencode/service.json",
+      "reason": "Password del servidor local en segundo plano de OpenCode."
+    },
+    {
+      "path": "~/.local/share/opencode/opencode.db*",
+      "reason": "Sesiones, mensajes e historial de conversaciones (datos privados y grandes)."
+    },
+    {
+      "path": "~/.local/share/opencode/log",
+      "reason": "Logs de ejecución."
+    },
+    {
+      "path": "~/.local/share/opencode/shell",
+      "reason": "Salidas de herramientas/shell de sesiones."
+    },
+    {
+      "path": "~/.local/state/opencode",
+      "reason": "Estado local de la máquina: modelo reciente, historial de prompts, preferencias de UI en runtime, locks, pty."
+    },
+    {
+      "path": "~/.cache/opencode",
+      "reason": "Caché de binarios y catálogo de modelos."
+    },
+    {
+      "path": "~/.config/opencode/node_modules",
+      "reason": "Dependencias instaladas localmente; se reconstruyen desde package-lock.json."
+    },
+    {
+      "path": "~/.config/opencode/.git",
+      "reason": "Repositorio Git preexistente en el directorio de configuración; se preserva intacto y no se usa para la sincronización nueva."
+    },
+    {
+      "path": "~/.config/opencode/opencode.json",
+      "reason": "Archivo local vacío (0 bytes) preexistente; no aporta configuración y se deja intacto."
+    }
+  ],
+  "templates": [
+    {
+      "template": "templates/auth.json.example",
+      "target": "~/.local/share/opencode/auth.json",
+      "note": "Credenciales de proveedores. Preferir 'opencode auth login' en cada máquina; nunca versionar el archivo real."
+    },
+    {
+      "template": "templates/service.json.example",
+      "target": "~/.config/opencode/service.json",
+      "note": "Password local autogenerado por el servicio de OpenCode. Se regenera solo; nunca versionar."
+    },
+    {
+      "template": "templates/secrets.env.example",
+      "target": "entorno local del usuario",
+      "note": "Variables de entorno para credenciales de MCP/proveedores referenciadas con {env:VAR} en opencode.jsonc."
+    },
+    {
+      "template": "templates/opencode.secrets.example.jsonc",
+      "target": "opencode/opencode.jsonc (fragmento de ejemplo)",
+      "note": "Ejemplos de configuración con placeholders {env:VAR}; no contiene secretos reales."
+    }
+  ],
+  "sync": {
+    "defaultBranch": "main",
+    "keepBackups": 20,
+    "autosyncIntervalMinutes": 10,
+    "strategy": "git-periodic-with-timer",
+    "syncthing": "disabled-for-synced-paths"
+  }
+}

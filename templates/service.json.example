@@ -1,0 +1,4 @@
+{
+  "_comment": "PLANTILLA. service.json lo genera automáticamente OpenCode con el password local del servicio en segundo plano. No copiar ni versionar el real.",
+  "password": "<generated-locally-by-opencode>"
+}

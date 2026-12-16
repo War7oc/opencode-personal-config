@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Plantilla de referencia. scripts/setup-autosync.sh genera el plist real en
+  ~/Library/LaunchAgents/com.opencode-personal-config.sync.plist con las rutas
+  reales de tu usuario y lo carga con launchctl.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.opencode-personal-config.sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__REPO_DIR__/sync.sh</string>
+    <string>sync</string>
+    <string>--quiet</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO_DIR__</string>
+  <key>StartInterval</key>
+  <integer>600</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>GIT_TERMINAL_PROMPT</key>
+    <string>0</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__STATE_DIR__/autosync.log</string>
+  <key>StandardErrorPath</key>
+  <string>__STATE_DIR__/autosync.log</string>
+</dict>
+</plist>

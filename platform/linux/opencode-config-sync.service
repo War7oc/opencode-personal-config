@@ -1,0 +1,13 @@
+[Unit]
+Description=Sync personal OpenCode configuration (opencode-personal-config)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Ajustá la ruta si clonaste el repo en otro lugar (scripts/setup-autosync.sh la genera automáticamente).
+WorkingDirectory=%h/opencode-personal-config
+ExecStart=/usr/bin/env bash "%h/opencode-personal-config/sync.sh" sync --quiet
+Environment=GIT_TERMINAL_PROMPT=0
+Nice=10
+TimeoutStartSec=180
