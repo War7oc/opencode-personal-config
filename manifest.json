@@ -81,7 +81,14 @@
       "target": "learnings",
       "kind": "dir",
       "required": false,
-      "description": "Notas y aprendizajes personales (registrados con scripts/learn.sh)."
+      "description": "Notas y aprendizajes personales (registrados con scripts/learn.sh o auto-learn)."
+    },
+    {
+      "source": "opencode/inbox",
+      "target": "inbox",
+      "kind": "dir",
+      "required": false,
+      "description": "Bandeja de entrada para notas rápidas; auto-learn las registra automáticamente en learnings."
     }
   ],
   "excluded": [

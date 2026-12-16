@@ -550,6 +550,11 @@ case "$ACTION" in
         acquire_lock
         trap 'release_lock' EXIT
         rc=0
+        # Registrar automáticamente notas del inbox antes de sincronizar.
+        if [ -x "$OC_REPO_DIR/scripts/auto-learn.sh" ]; then
+            echo "-- Registrando notas del inbox --"
+            "$OC_REPO_DIR/scripts/auto-learn.sh" || true
+        fi
         publish_config || rc=$?
         if [ "$rc" -eq 0 ]; then
             log_event INFO "Sync completo finalizado correctamente"

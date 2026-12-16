@@ -127,7 +127,7 @@ ensure_repo_dirs() {
     # Directorios opcionales que Git no versiona vacíos; se crean en el clon local
     # para poder enlazarlos y que los archivos nuevos caigan directo en el repo.
     local d
-    for d in opencode/agents opencode/skills opencode/commands opencode/plugins opencode/learnings; do
+    for d in opencode/agents opencode/skills opencode/commands opencode/plugins opencode/learnings opencode/inbox; do
         mkdir -p "$OC_REPO_DIR/$d"
     done
 }
