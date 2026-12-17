@@ -4,19 +4,20 @@
 #
 # Uso:
 #   .\scripts\sync-kodex-context.ps1
+#   .\scripts\sync-kodex-context.ps1 -Clipboard
+#   .\scripts\sync-kodex-context.ps1 -Clipboard -ForceSync
 #
 # Qué hace:
-# 1. Ejecuta .\sync.ps1 sync para traer el contexto más reciente desde GitHub.
-# 2. Muestra en pantalla el contenido de docs/CONTEXTO-KODEX.md para que lo copies y pegues
-#    al inicio de una sesión nueva con Kodex.
-# 3. Opcional: copia el contenido al portapapeles (si está disponible).
+# 1. (Opcional) Ejecuta .\sync.ps1 sync para traer el contexto más reciente desde GitHub.
+# 2. Muestra en pantalla el contenido de docs/CONTEXTO-KODEX.md.
+# 3. Opcional: copia el contenido al portapapeles.
 #
 # Requisitos: estar en la carpeta raíz del repositorio opencode-personal-config.
 
 [CmdletBinding()]
 param(
     [switch]$Clipboard,
-    [switch]$NoSync
+    [switch]$ForceSync
 )
 
 Set-StrictMode -Version Latest
@@ -31,7 +32,7 @@ Write-Host "Repo: $repoRoot"
 Write-Host ""
 
 # 1) Sincronizar con GitHub para traer el contexto más reciente
-if (-not $NoSync) {
+if ($ForceSync) {
     if (Test-Path -LiteralPath $syncScript) {
         Write-Host "-- Ejecutando .\sync.ps1 sync para traer contexto reciente --" -ForegroundColor Yellow
         & $syncScript sync
